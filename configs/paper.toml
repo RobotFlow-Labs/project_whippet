@@ -1,0 +1,11 @@
+[training]
+epochs = 200
+image_size = 640
+learning_rate = 0.01
+momentum = 0.9
+optimizer = "sgd"
+loss = "wiouv3"
+
+[yolo26]
+default_scale = "m"
+num_classes = 10

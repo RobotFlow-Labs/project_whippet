@@ -1,0 +1,9 @@
+services:
+  whippet:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      ANIMA_BACKEND: cpu
+    ports:
+      - "8080:8080"

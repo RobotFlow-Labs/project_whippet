@@ -1,0 +1,10 @@
+[compute]
+backend = "cpu"
+cpu_batch_size = 1
+
+[training]
+epochs = 1
+image_size = 320
+
+[yolo26]
+default_scale = "n"

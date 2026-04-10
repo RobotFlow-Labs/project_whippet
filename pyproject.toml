@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anima-whippet"
+version = "0.1.1"
+description = "ANIMA WHIPPET - EDNet paper verification and YOLO26 rebase scaffold"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "numpy>=1.26,<3",
+    "opencv-python-headless>=4.10.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "ultralytics>=8.4.36",
+    "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.5.0",
+]
+mlx = [
+    "mlx>=0.10",
+    "mlx-nn",
+]
+
+[project.scripts]
+anima-whippet = "anima_whippet.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
