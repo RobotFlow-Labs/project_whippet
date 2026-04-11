@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero.png" alt="ANIMA WHIPPET — Edge-Optimized Small Target Detection" width="100%">
+</p>
+
 # ANIMA WHIPPET — EDNet on YOLO26
 
 WHIPPET is the Wave-10 WARDOG module for paper-grounded small-target UAV detection.
