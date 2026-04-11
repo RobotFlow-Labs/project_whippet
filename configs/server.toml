@@ -1,0 +1,36 @@
+[project]
+name = "anima_whippet"
+codename = "WHIPPET"
+wave = 10
+theme = "WARDOG"
+
+[paper]
+title = "EDNet: Edge-Optimized Small Target Detection in UAV Imagery"
+arxiv_id = "2501.05885"
+paper_date = "2025-01-10"
+repo = "https://github.com/zsniko/EDNet"
+
+[compute]
+backend = "cuda"
+mlx_batch_size = 4
+cuda_batch_size = 32
+cpu_batch_size = 1
+
+[training]
+epochs = 200
+image_size = 640
+learning_rate = 0.01
+momentum = 0.9
+optimizer = "sgd"
+loss = "wiouv3"
+
+[yolo26]
+default_scale = "m"
+base_weights = "yolo26m.pt"
+uav_weights = "yolo26m-uav.pt"
+num_classes = 10
+
+[paths]
+dataset_root = "/mnt/forge-data/datasets"
+papers_dir = "papers"
+generated_model_dir = "configs/models"
