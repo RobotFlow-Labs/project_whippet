@@ -1,0 +1,44 @@
+services:
+  whippet-cuda:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.cuda
+    image: anima/whippet-cuda:0.1.1
+    container_name: whippet-cuda
+    environment:
+      WHIPPET_BACKEND: cuda
+      WHIPPET_WEIGHTS: /models/yolo26m-uav.pt
+      WHIPPET_PRELOAD: "0"
+      ANIMA_BACKEND: cuda
+    ports:
+      - "8080:8080"
+    volumes:
+      - /mnt/forge-data/models:/models:ro
+      - /mnt/artifacts-datai:/mnt/artifacts-datai
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  whippet-mlx:
+    profiles: ["mlx"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.mlx
+    image: anima/whippet-mlx:0.1.1
+    container_name: whippet-mlx
+    environment:
+      WHIPPET_BACKEND: mlx
+      ANIMA_BACKEND: mlx
+    ports:
+      - "8081:8080"
