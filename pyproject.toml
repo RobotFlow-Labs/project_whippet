@@ -31,6 +31,8 @@ mlx = [
 
 [project.scripts]
 anima-whippet = "anima_whippet.cli:main"
+anima-whippet-train = "anima_whippet.train:main"
+whippet-node = "anima_whippet.ros2_node:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

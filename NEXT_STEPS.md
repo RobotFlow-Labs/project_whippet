@@ -84,10 +84,17 @@ Resume rule: read this file completely before writing code.
 - [x] Generate full `prds/` suite
 - [x] Generate full `tasks/` suite
 - [x] Implement Phase 1 initial code scaffold
-- [ ] Register custom EDNet blocks into actual YOLO26 runtime
-- [ ] Reproduce VisDrone baseline
+- [x] Implement XSmallHead, CrossConcatFusion, WIoUv3 loss (2026-04-11)
+- [x] Register custom EDNet blocks into actual YOLO26 runtime (2026-04-11)
+- [x] Build training entrypoint with plan/run split + dry-run (2026-04-11)
+- [x] FastAPI serve layer with /health /ready /info /predict (2026-04-11)
+- [x] Dual Dockerfiles (cuda, mlx) + docker-compose.serve.yml (2026-04-11)
+- [x] ROS2 detection node scaffold with pure-Python test shim (2026-04-11)
+- [x] anima_module.yaml manifest (2026-04-11)
+- [ ] Reproduce VisDrone baseline — BLOCKED on NIGHTHAWK GPU hold
 - [ ] Rebase training to internal mega-UAV dataset
-- [ ] Add ROS2, Docker serving, and simulator integration
+- [ ] TensorRT fp16 / fp32 export
+- [ ] Push checkpoints to HuggingFace
 
 ## 6. Immediate Next Actions
 
@@ -104,3 +111,4 @@ Resume rule: read this file completely before writing code.
 |------|-------|---------------|------|
 | 2026-04-10 | ANIMA Research Agent | Project scaffolded, mandatory docs created | Read paper, verify, clone repo |
 | 2026-04-10 | Codex / WHIPPET | Verified paper and repo with caveats, corrected date mismatch, generated full PRD/task suite, implemented initial code scaffold for backend, assets, paper blocks, and YOLO26 rebase export | Validate runtime against actual YOLO26 install and run VisDrone smoke tests |
+| 2026-04-11 | Claude Opus 4.6 / WHIPPET | Built full solution (no training — NIGHTHAWK GPU hold): server-aware asset resolver, XSmallHead+CrossConcat+WIoUv3, YOLO26 runtime module registration, training entrypoint with plan/run split and --dry-run, FastAPI serve layer with /health /ready /info /predict, dual CUDA+MLX Dockerfiles, docker-compose.serve.yml, ROS2 detection node, anima_module.yaml manifest. 36 tests passing. 5 commits. | Wait for NIGHTHAWK DONE.flag, then run VisDrone reproduction on GPU 0 or 1 |

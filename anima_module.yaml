@@ -1,0 +1,93 @@
+apiVersion: anima.v1
+kind: Module
+metadata:
+  name: whippet
+  codename: WHIPPET
+  wave: 10
+  theme: WARDOG
+  owner: RobotFlow Labs
+  description: >
+    EDNet-inspired small-UAV detector rebased onto YOLO26 with FCA context
+    attention, Cross Concat feature fusion, and a P2 XSmall head for tiny
+    targets. Optimized for Shenzhen Robot Fair UAV defense demos.
+
+paper:
+  title: "EDNet: Edge-Optimized Small Target Detection in UAV Imagery"
+  arxiv_id: "2501.05885"
+  arxiv_date: "2025-01-10"
+  repo: "https://github.com/zsniko/EDNet"
+  verification_status: PROCEED-WITH-CAVEATS
+  tier: T2
+  defense_score: "40/50"
+
+compute:
+  backends:
+    - cuda
+    - mlx
+    - cpu
+  training_hardware:
+    - "NVIDIA L4 23GB x1 (target 70-80% VRAM)"
+  training_status: blocked-nighthawk-gpu-hold
+  inference_targets:
+    - "NVIDIA L4 / RTX 4090"
+    - "Apple Silicon via MLX"
+    - "iPhone (paper-reported CoreML)"
+
+datasets:
+  primary:
+    name: VisDrone 2019-DET
+    path_mac: /Volumes/AIFlowDev/RobotFlowLabs/datasets/wave10_staging/visdrone
+    path_server: /mnt/forge-data/datasets/wave10_staging/visdrone
+    splits: [train, val, test]
+  secondary:
+    - UAVDT
+    - DroneVehicle
+    - SeaDronesSee
+    - 1.8M Mega UAV (internal)
+
+artifacts:
+  checkpoints: /mnt/artifacts-datai/checkpoints/project_whippet
+  logs: /mnt/artifacts-datai/logs/project_whippet
+  tensorboard: /mnt/artifacts-datai/tensorboard/project_whippet
+  exports: /mnt/artifacts-datai/exports/project_whippet
+
+serving:
+  http:
+    image: anima/whippet-cuda:0.1.1
+    compose: docker/docker-compose.serve.yml
+    entrypoint: "uvicorn anima_whippet.serve:app --host 0.0.0.0 --port 8080"
+    healthcheck: "GET /health"
+    ready_gate: "GET /ready"
+  ros2:
+    node: anima_whippet.ros2_node:main
+    subscribes:
+      - topic: /whippet/image
+        type: sensor_msgs/Image
+    publishes:
+      - topic: /whippet/detections
+        type: vision_msgs/Detection2DArray
+      - topic: /whippet/latency_ms
+        type: std_msgs/Float32
+
+exports:
+  required:
+    - pt
+    - safetensors
+    - onnx
+    - trt-fp16
+    - trt-fp32
+  huggingface_repo: ilessio-aiflowlab/project_whippet
+
+dependencies:
+  python: ">=3.10"
+  runtime:
+    - torch>=2.0
+    - ultralytics>=8.4.36
+    - fastapi>=0.115
+    - opencv-python-headless>=4.10
+  build_system: hatchling
+
+blockers:
+  - "NIGHTHAWK mega dataset build (GPUs 2-7) blocks training until DONE.flag"
+  - "YOLO26m + YOLO26m-UAV weights not yet verified in /mnt/forge-data/models"
+  - "UAVDT / 1.8M Mega UAV canonical paths not yet confirmed"
