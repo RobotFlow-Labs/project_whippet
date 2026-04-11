@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 from anima_whippet.assets import (
-    AssetStatus,
     ARTIFACTS_ROOT,
+    AssetStatus,
     artifact_dir,
     candidate_dataset_roots,
     collect_asset_statuses,

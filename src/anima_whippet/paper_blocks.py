@@ -19,11 +19,11 @@ Blocks implemented:
 from __future__ import annotations
 
 import math
-from typing import Sequence
+from collections.abc import Sequence
 
 import torch
 from torch import Tensor, nn
-from torch.nn import functional as F
+from torch.nn import functional as F  # noqa: N812  pytorch convention
 
 
 class ConvBNAct(nn.Module):

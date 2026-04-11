@@ -12,9 +12,9 @@ The resolver tries each candidate root in order and reports the first hit.
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Sequence
 
 MAC_DATASET_ROOT = Path("/Volumes/AIFlowDev/RobotFlowLabs/datasets")
 SERVER_DATASET_ROOTS: tuple[Path, ...] = (

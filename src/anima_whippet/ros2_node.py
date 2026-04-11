@@ -30,7 +30,12 @@ try:
     from rclpy.node import Node
     from sensor_msgs.msg import Image
     from std_msgs.msg import Float32
-    from vision_msgs.msg import BoundingBox2D, Detection2D, Detection2DArray, ObjectHypothesisWithPose
+    from vision_msgs.msg import (
+        BoundingBox2D,
+        Detection2D,
+        Detection2DArray,
+        ObjectHypothesisWithPose,
+    )
 
     _ROS_AVAILABLE = True
 except ImportError:  # pragma: no cover - Python-only host path
@@ -83,7 +88,7 @@ class WhippetDetectionNode(Node):  # type: ignore[misc]
         self.model = YOLO(self.weights_path)
         self.get_logger().info(f"WHIPPET loaded weights: {self.weights_path}")
 
-    def on_image(self, msg: "Image") -> None:
+    def on_image(self, msg: Image) -> None:
         self._load_model()
         assert self.bridge is not None and self.model is not None
         frame = self.bridge.imgmsg_to_cv2(msg, desired_encoding="bgr8")
@@ -99,7 +104,7 @@ class WhippetDetectionNode(Node):  # type: ignore[misc]
                 xywh = boxes.xywh.cpu().tolist()
                 confs = boxes.conf.cpu().tolist()
                 clss = boxes.cls.cpu().tolist()
-                for (cx, cy, w, h), score, cls in zip(xywh, confs, clss):
+                for (cx, cy, w, h), score, cls in zip(xywh, confs, clss, strict=False):
                     d = Detection2D()
                     d.header = msg.header
                     d.bbox = BoundingBox2D()
@@ -129,7 +134,7 @@ def detections_from_ultralytics(result: Any) -> list[DetectionRecord]:
     xywh = getattr(boxes.xywh, "tolist", lambda: boxes.xywh)()
     confs = getattr(boxes.conf, "tolist", lambda: boxes.conf)()
     clss = getattr(boxes.cls, "tolist", lambda: boxes.cls)()
-    for (cx, cy, w, h), score, cls in zip(xywh, confs, clss):
+    for (cx, cy, w, h), score, cls in zip(xywh, confs, clss, strict=False):
         records.append(
             DetectionRecord(
                 class_id=int(cls),

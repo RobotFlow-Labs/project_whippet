@@ -33,8 +33,10 @@ except ImportError as exc:  # pragma: no cover
     ) from exc
 
 from .device import get_device_info
-from .paper import ARXIV_ID, ARXIV_DATE, PAPER_TITLE, TRAINING_RECIPE
+from .paper import ARXIV_DATE, ARXIV_ID, PAPER_TITLE, TRAINING_RECIPE
 from .version import __version__
+
+_FILE_DEPENDENCY = File(...)
 
 
 @dataclass
@@ -131,7 +133,7 @@ def info() -> JSONResponse:
 
 @app.post("/predict")
 async def predict(
-    file: UploadFile = File(...),
+    file: UploadFile = _FILE_DEPENDENCY,
     conf: float = 0.25,
     iou: float = 0.45,
 ) -> JSONResponse:
@@ -152,7 +154,7 @@ async def predict(
             xyxy = boxes.xyxy.cpu().tolist() if hasattr(boxes.xyxy, "cpu") else boxes.xyxy.tolist()
             confs = boxes.conf.cpu().tolist() if hasattr(boxes.conf, "cpu") else boxes.conf.tolist()
             clss = boxes.cls.cpu().tolist() if hasattr(boxes.cls, "cpu") else boxes.cls.tolist()
-            for box, score, cls in zip(xyxy, confs, clss):
+            for box, score, cls in zip(xyxy, confs, clss, strict=False):
                 detections.append(
                     {
                         "bbox_xyxy": [float(v) for v in box],
